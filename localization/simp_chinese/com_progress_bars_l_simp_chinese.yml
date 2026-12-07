@@ -1,4 +1,6 @@
 ﻿l_simp_chinese:
+# Effects
+# Triggers
  trigger_exists_com_progress_bar: "指定的进度条存在"
  trigger_exists_com_progress_bar_not: "指定的进度条不存在"
  trigger_is_com_progress_bar_hidden: "指定的进度条处于隐藏状态"

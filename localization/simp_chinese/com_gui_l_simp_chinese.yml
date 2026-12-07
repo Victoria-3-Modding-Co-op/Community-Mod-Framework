@@ -1,40 +1,85 @@
 ﻿l_simp_chinese:
-  # Scripted gui used by button
-  gui_sidebar_example_button: "gui_sidebar_example_button"
-  # Name of the button that is shown in the hover popout
-  gui_sidebar_example_button_desc: "示例"
-  # Tooltip shown when hovering over the button
-  gui_sidebar_example_button_tooltip: "点击此按钮不会发生任何事情"
-  # Example Opinion Loc Key
-  gui_character_opinion_example: "示例好感度"
+ # Scripted gui used by button
+ gui_sidebar_example_button: "gui_sidebar_example_button"
+ # Name of the button that is shown in the hover popout
+ gui_sidebar_example_button_desc: "示例"
+ # Tooltip shown when hovering over the button
+ gui_sidebar_example_button_tooltip: "点击此按钮时什么都不会发生"
+ # Example Opinion Loc Key
+ gui_character_opinion_example: "示例好感度"
 
-  com_gui_total_building: "[Building.GetName]规模："
+ com_gui_total_building: "[Building.GetName]规模："
 
-  com_no_sandbox_warning: "@red_cross! 选择了目标时不允许使用$SANDBOX$"
-  
-  # COM Event Window Localization
-  com_event_location: "发生于[GetPlayer.MakeScope.Var('com_event_window_location_var').GetFlagName]的事件"
-  com_debug_deer: "#header #todo 调试信息#!#!\n$TOOLTIP_DELIMITER$\n#bold 事件 ID: [Event.GetKey|v]\n$TOOLTIP_DELIMITER$\n#bold 触发器描述:\n[Event.GetTriggerDesc]\n@information! 单击以在文本编辑器中打开事件"
-  
-  # COM Error Deer Localization
-  com_error_deer_tooltip: "#instruction 左键单击#! 打开错误日志\n#instruction Shift + 左键单击#! 打开资源管理器 (Explorer)\n#instruction Alt + 左键单击#! 打开慢速 Tick 操作 (Slow Tick Operations)\n#instruction 右键单击#! 使其消失 (直到你再次惹恼它)\n#instruction Shift + 右键单击#! 打开微调器 (Tweaker)\n#instruction Alt + 右键单击#! 打开 3D 统计信息 (3D Stats)"
-  com_error_counter: "#bold [ErrorDeer.NumberOrErrors|v] 个错误#!"
-  com_error_counter_tooltip: "[ErrorDeer.GetTooltip]"
-  
-  # Test Event Localization
-  com_debug.t: "社区 GUI 测试事件"
-  com_debug.d: "“维多利亚3简直是个烂游戏，它平淡无奇，毫无特色，无论国家大小玩起来都极其简单。在维多利亚2里内容更多，你必须实际管理建筑、人口，并进行多样化的外交。”"
-  com_debug.f: "“是的，不幸的是除了 james 没人会做 mod” -rskhm"
-  com_debug.tt: "#italic 无事发生……#!"
-  com_debug.a: "测试选项 1"
-  com_debug.b: "测试选项 2"
-  com_debug.c: "第三个测试选项"
-  com_debug.e: "测试与第 4"
-  com_debug.james: "“只管研究[GetTechnology('line_infantry').GetName]就行了” -1230james"
-  com_debug.james_tt: "#italic James 对你微笑……#!"
-  
-  # Localization Shorthands
-  com_nl: "\n"
-  com_bp: "•"
-  com_nlbp: "\n • "
-  com_ttdl: "\n$TOOLTIP_DELIMITER$\n"
+ com_no_sandbox_warning: "@red_cross!选定目标时不允许启用$SANDBOX$"
+ 
+ # CMF Community Mod Menu
+ com_community_mod_menu_header: "社区模组菜单"
+ 
+ com_debug_features_header: "调试功能"
+ com_debug_mode_toggle: "切换调试模式"
+ com_debug_mode_toggle_tooltip_ON: "启用#bold 调试模式#!"
+ com_debug_mode_toggle_tooltip_OFF: "停用#bold 调试模式#!"
+ com_debug_variable_toggle: "切换全局调试变量"
+ com_debug_variable_toggle_tooltip_ON: "设置#bold com_debug#!全局变量"
+ com_debug_variable_toggle_tooltip_OFF: "移除#bold com_debug#!全局变量"
+ 
+ com_mod_debug_manager_header: "模组调试菜单管理器"
+ com_mod_debug_manager_datamodel_empty: "@warning!#red #bold 数据模型中没有模组！#!#!"
+ com_mod_debug_manager_mod_name: "[ScriptContainer.MakeScope.Var('com_mod_name').GetFlagName]"
+ com_mod_debug_manager_mod_tooltip: "这将打开[ScriptContainer.MakeScope.Var('com_mod_name').GetFlagName]的调试菜单"
+ com_mod_debug_manager_mod_tooltip_missing_command: "@warning!#red #bold 未设置控制台命令变量！#!#!"
+ 
+ # COM Event Window Localization
+ com_event_location: "发生于[GetPlayer.MakeScope.Var('com_event_window_location_var').GetFlagName]的事件"
+ com_debug_deer: "#header #todo 调试信息#!#!\n$TOOLTIP_DELIMITER$\n#bold 事件ID：[Event.GetKey|v]\n$TOOLTIP_DELIMITER$\n#bold 触发条件描述：\n[Event.GetTriggerDesc]\n@information!点击以在文本编辑器中打开事件"
+ com_release_manul: "点击以在取消暂停时隐藏错误计数器"
+ com_contain_manul: "点击以在取消暂停时锁定错误计数器"
+ 
+ # Error Deer Localization
+ com_error_deer_tooltip: "#instruction 左键点击#!打开错误日志\n#instruction 左键+Shift#!打开资源管理器\n#instruction 左键+Alt#!打开慢速刻操作\n#instruction 右键点击#!让它消失（直到你再次惹恼它）\n#instruction 右键+Shift#!打开调整器\n#instruction 右键+Alt#!打开3D统计信息"
+ com_error_counter: "[AddLocalizationIf(GetGlobalVariable('com_error_deer_icon_var').IsSet, 'com_error_counter_dynamic')][AddLocalizationIf(Not(GetGlobalVariable('com_error_deer_icon_var').IsSet),'com_error_counter_base')]"
+ 
+ com_error_counter_tooltip: "[ErrorDeer.GetTooltip]"
+ com_error_counter_base: "#bold #italic 我们有[ErrorDeer.NumberOrErrors|v]个报错！#!#!"
+ com_error_counter_deer: "#bold #italic 亲爱的，我们有[ErrorDeer.NumberOrErrors|v]个报错！#!#!"
+ com_error_counter_manul: "#bold #italic 我们有[ErrorDeer.NumberOrErrors|v]个报错。让我查查兔狲手册！#!#!"
+ com_error_counter_lion: "#bold #italic 我们有[ErrorDeer.NumberOrErrors|v]个报错！#!#!"
+ com_error_counter_queen: "#bold #italic 我们有[ErrorDeer.NumberOrErrors|v]个报错。寡人很不高兴。#!#!"
+ com_error_counter_frog: "#bold #italic 我们有[ErrorDeer.NumberOrErrors|v]项违规。直接坐牢。#!#!"
+ com_error_counter_fix_bug: "#bold #italic 我们有[ErrorDeer.NumberOrErrors|v]个漏洞。请修复。#!#!"
+ com_error_counter_dynamic: "[GetGlobalVariable('com_error_deer_icon_var').GetInterestGroupTrait.GetDesc]"
+ 
+ com_error_deer: "报错鹿"
+ com_error_deer_desc: "$com_error_counter_deer$"
+ com_error_manul: "报错兔狲"
+ com_error_manul_desc: "$com_error_counter_manul$"
+ com_error_lion: "报错狮"
+ com_error_lion_desc: "$com_error_counter_lion$"
+ com_muh_qween: "维多利亚女王"
+ com_muh_qween_desc: "$com_error_counter_queen$"
+ com_error_frog: "报错蛙" # He haunts my dreams
+ com_error_frog_desc: "$com_error_counter_frog$"
+ com_error_fix_bug: "报错猫"
+ com_error_fix_bug_desc: "$com_error_counter_fix_bug$"
+ 
+ # Test Event Localization
+ com_debug.t: "社区GUI测试事件"
+ com_debug.d: "“V3就是个垃圾游戏，毫无特色可言，平淡乏味，无论哪个国家，不管体量多小，玩起来都简单得要死。而在V2里则丰富得多，你必须实实在在地管理建筑、人口，还要进行复杂多样的外交。”"
+ com_debug.f: "“是啊，可惜除了James（社区模组作者）没人会做模组。”——rskhm"
+ com_debug.tt: "#italic 无事发生……#!"
+ com_debug.a: "测试选项1"
+ com_debug.b: "测试2：选项2"
+ com_debug.c: "测试选项之三"
+ com_debug.e: "速度与测试4"
+ com_debug.james: "“直接研究[GetTechnology('line_infantry').GetName]就行了”——1230james"
+ com_debug.james_tt: "#italic James向你微笑着……#!"
+ com_placeholder_text: "#todo 占位文本#!"
+
+ com_ipsum_lorem: "占位文本$com_lb$占位文本$com_lb$占位文本$com_lb$占位文本$com_lb$占位文本"
+ 
+ # Localization Shorthands
+ com_nl: "\n"
+ com_lb: "\n\n"
+ com_bp: "•"
+ com_nlbp: "\n•"
+ com_ttdl: "\n$TOOLTIP_DELIMITER$\n"

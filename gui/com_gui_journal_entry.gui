@@ -870,6 +870,8 @@ types journal_entry_overwrites {
 							using = default_list_position
 							spacing = 5
 							datamodel = "[JournalEntry.GetOutcomes]"
+
+							visible = "[Not(JournalEntry.MakeScope.Var('com_hide_journal_outcomes').IsSet)]"
 							
 							item = {
 								flowcontainer = {

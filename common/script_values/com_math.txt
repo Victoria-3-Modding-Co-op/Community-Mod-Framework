@@ -1,0 +1,354 @@
+﻿@fp_scale = 100000
+@sqrt2 = 1.41421
+@ln2_scaled = 69314.718
+
+@two_pow_1 = 2
+@two_pow_2 = 4
+@two_pow_4 = 16
+@two_pow_8 = 256
+@two_pow_16 = 65536
+@two_pow_32 = 4294967296
+
+@ln_small_threshold_16 = @[sqrt2 / two_pow_16]
+@ln_small_threshold_8 = @[sqrt2 / two_pow_8]
+@ln_small_threshold_4 = @[sqrt2 / two_pow_4]
+@ln_small_threshold_2 = @[sqrt2 / two_pow_2]
+@ln_small_threshold_1 = @[sqrt2 / two_pow_1]
+@ln_big_threshold_32 = @[two_pow_32 / sqrt2]
+@ln_big_threshold_16 = @[two_pow_16 / sqrt2]
+@ln_big_threshold_8 = @[two_pow_8 / sqrt2]
+@ln_big_threshold_4 = @[two_pow_4 / sqrt2]
+@ln_big_threshold_2 = @[two_pow_2 / sqrt2]
+@ln_big_threshold_1 = @[two_pow_1 / sqrt2]
+
+@exp_max_prescale_exponent = 28
+@exp_min_prescale_exponent = @[0 - exp_max_prescale_exponent]
+
+# args: scope:base, scope:exponent
+# clobbers scope:base, scope:exponent, scope:acc, scope:bit, scope:rp_*, scope:ln_*, scope:exp_*
+
+com_pow = {
+    value = scope:exponent
+    subtract = {
+        value = scope:exponent
+        floor = yes
+    }
+    save_temporary_value_as = rp_frac
+    if = {
+        limit = { scope:rp_frac > 0 }
+        if = {
+            limit = { scope:base > 0 }
+            value = scope:base
+            save_temporary_value_as = ln_x
+            value = {
+                value = scope:ln_x
+                save_temporary_value_as = ln_y
+                value = 0
+                save_temporary_value_as = ln_j
+                value = 1
+                save_temporary_value_as = ln_d
+                if = {
+                    limit = { scope:ln_y < @ln_small_threshold_16 }
+                    value = scope:ln_y
+                    multiply = @two_pow_16
+                    save_temporary_value_as = ln_y
+                    value = scope:ln_j
+                    subtract = 16
+                    save_temporary_value_as = ln_j
+                }
+                if = {
+                    limit = { scope:ln_y < @ln_small_threshold_8 }
+                    value = scope:ln_y
+                    multiply = @two_pow_8
+                    save_temporary_value_as = ln_y
+                    value = scope:ln_j
+                    subtract = 8
+                    save_temporary_value_as = ln_j
+                }
+                if = {
+                    limit = { scope:ln_y < @ln_small_threshold_4 }
+                    value = scope:ln_y
+                    multiply = @two_pow_4
+                    save_temporary_value_as = ln_y
+                    value = scope:ln_j
+                    subtract = 4
+                    save_temporary_value_as = ln_j
+                }
+                if = {
+                    limit = { scope:ln_y < @ln_small_threshold_2 }
+                    value = scope:ln_y
+                    multiply = @two_pow_2
+                    save_temporary_value_as = ln_y
+                    value = scope:ln_j
+                    subtract = 2
+                    save_temporary_value_as = ln_j
+                }
+                if = {
+                    limit = { scope:ln_y < @ln_small_threshold_1 }
+                    value = scope:ln_y
+                    multiply = @two_pow_1
+                    save_temporary_value_as = ln_y
+                    value = scope:ln_j
+                    subtract = 1
+                    save_temporary_value_as = ln_j
+                }
+                if = {
+                    limit = { scope:ln_y >= @ln_big_threshold_32 }
+                    value = scope:ln_y
+                    divide = @two_pow_32
+                    save_temporary_value_as = ln_y
+                    value = scope:ln_j
+                    add = 32
+                    save_temporary_value_as = ln_j
+                    value = scope:ln_d
+                    multiply = @two_pow_32
+                    save_temporary_value_as = ln_d
+                }
+                if = {
+                    limit = { scope:ln_y >= @ln_big_threshold_16 }
+                    value = scope:ln_y
+                    divide = @two_pow_16
+                    save_temporary_value_as = ln_y
+                    value = scope:ln_j
+                    add = 16
+                    save_temporary_value_as = ln_j
+                    value = scope:ln_d
+                    multiply = @two_pow_16
+                    save_temporary_value_as = ln_d
+                }
+                if = {
+                    limit = { scope:ln_y >= @ln_big_threshold_8 }
+                    value = scope:ln_y
+                    divide = @two_pow_8
+                    save_temporary_value_as = ln_y
+                    value = scope:ln_j
+                    add = 8
+                    save_temporary_value_as = ln_j
+                    value = scope:ln_d
+                    multiply = @two_pow_8
+                    save_temporary_value_as = ln_d
+                }
+                if = {
+                    limit = { scope:ln_y >= @ln_big_threshold_4 }
+                    value = scope:ln_y
+                    divide = @two_pow_4
+                    save_temporary_value_as = ln_y
+                    value = scope:ln_j
+                    add = 4
+                    save_temporary_value_as = ln_j
+                    value = scope:ln_d
+                    multiply = @two_pow_4
+                    save_temporary_value_as = ln_d
+                }
+                if = {
+                    limit = { scope:ln_y >= @ln_big_threshold_2 }
+                    value = scope:ln_y
+                    divide = @two_pow_2
+                    save_temporary_value_as = ln_y
+                    value = scope:ln_j
+                    add = 2
+                    save_temporary_value_as = ln_j
+                    value = scope:ln_d
+                    multiply = @two_pow_2
+                    save_temporary_value_as = ln_d
+                }
+                if = {
+                    limit = { scope:ln_y >= @ln_big_threshold_1 }
+                    value = scope:ln_y
+                    divide = @two_pow_1
+                    save_temporary_value_as = ln_y
+                    value = scope:ln_j
+                    add = 1
+                    save_temporary_value_as = ln_j
+                    value = scope:ln_d
+                    multiply = @two_pow_1
+                    save_temporary_value_as = ln_d
+                }
+                if = {
+                    limit = { scope:ln_d > 1 }
+                    value = scope:ln_x
+                    divide = scope:ln_d
+                    save_temporary_value_as = ln_q
+                    value = scope:ln_x
+                    subtract = {
+                        value = scope:ln_q
+                        multiply = scope:ln_d
+                    }
+                    multiply = @fp_scale
+                    divide = scope:ln_d
+                    add = {
+                        value = scope:ln_q
+                        multiply = @fp_scale
+                    }
+                    save_temporary_value_as = ln_m
+                }
+                else = {
+                    value = scope:ln_y
+                    multiply = @fp_scale
+                    save_temporary_value_as = ln_m
+                }
+                value = scope:ln_m
+                subtract = @fp_scale
+                multiply = 10000
+                divide = {
+                    value = scope:ln_m
+                    add = @fp_scale
+                    divide = 10
+                }
+                save_temporary_value_as = ln_z
+                multiply = scope:ln_z
+                divide = @fp_scale
+                save_temporary_value_as = ln_z2
+                value = @[fp_scale / 11]
+                multiply = scope:ln_z2
+                divide = @fp_scale
+                add = @[fp_scale / 9]
+                multiply = scope:ln_z2
+                divide = @fp_scale
+                add = @[fp_scale / 7]
+                multiply = scope:ln_z2
+                divide = @fp_scale
+                add = @[fp_scale / 5]
+                multiply = scope:ln_z2
+                divide = @fp_scale
+                add = @[fp_scale / 3]
+                multiply = scope:ln_z2
+                divide = @fp_scale
+                add = @fp_scale
+                multiply = scope:ln_z
+                multiply = 2
+                divide = @fp_scale
+                add = {
+                    value = scope:ln_j
+                    multiply = @ln2_scaled
+                }
+            }
+            multiply = scope:exponent
+            save_temporary_value_as = exp_t
+            value = {
+                value = scope:exp_t
+                divide = @ln2_scaled
+                round = yes
+                save_temporary_value_as = exp_k
+                value = scope:exp_t
+                subtract = {
+                    value = scope:exp_k
+                    multiply = @ln2_scaled
+                }
+                save_temporary_value_as = exp_r
+                value = @fp_scale
+                multiply = scope:exp_r
+                divide = @[fp_scale * 10]
+                add = @fp_scale
+                multiply = scope:exp_r
+                divide = @[fp_scale * 9]
+                add = @fp_scale
+                multiply = scope:exp_r
+                divide = @[fp_scale * 8]
+                add = @fp_scale
+                multiply = scope:exp_r
+                divide = @[fp_scale * 7]
+                add = @fp_scale
+                multiply = scope:exp_r
+                divide = @[fp_scale * 6]
+                add = @fp_scale
+                multiply = scope:exp_r
+                divide = @[fp_scale * 5]
+                add = @fp_scale
+                multiply = scope:exp_r
+                divide = @[fp_scale * 4]
+                add = @fp_scale
+                multiply = scope:exp_r
+                divide = @[fp_scale * 3]
+                add = @fp_scale
+                multiply = scope:exp_r
+                divide = @[fp_scale * 2]
+                add = @fp_scale
+                multiply = scope:exp_r
+                divide = @fp_scale
+                add = @fp_scale
+                save_temporary_value_as = exp_p
+                if = {
+                    limit = { scope:exp_k >= 0 }
+                    value = scope:exp_k
+                    max = @exp_max_prescale_exponent
+                    save_temporary_value_as = exp_a
+                    value = 2
+                    save_temporary_value_as = base
+                    value = scope:exp_a
+                    save_temporary_value_as = exponent
+                    value = 1
+                    save_temporary_value_as = acc
+                    value = com_natpow
+                    multiply = scope:exp_p
+                    divide = @fp_scale
+                    save_temporary_value_as = exp_v
+                    value = 2
+                    save_temporary_value_as = base
+                    value = scope:exp_k
+                    subtract = scope:exp_a
+                    save_temporary_value_as = exponent
+                    value = 1
+                    save_temporary_value_as = acc
+                    value = com_natpow
+                    multiply = scope:exp_v
+                }
+                else_if = {
+                    limit = { scope:exp_k >= @exp_min_prescale_exponent }
+                    value = 2
+                    save_temporary_value_as = base
+                    value = scope:exp_k
+                    multiply = -1
+                    save_temporary_value_as = exponent
+                    value = 1
+                    save_temporary_value_as = acc
+                    value = com_natpow
+                    multiply = @fp_scale
+                    save_temporary_value_as = exp_v
+                    value = scope:exp_p
+                    divide = scope:exp_v
+                }
+                else = {
+                    value = 0
+                }
+            }
+        }
+        else = {
+            value = 0
+        }
+    }
+    else_if = {
+        limit = { scope:exponent >= 0 }
+        value = 1
+        save_temporary_value_as = acc
+        value = com_natpow
+    }
+    else = {
+        value = scope:exponent
+        multiply = -1
+        save_temporary_value_as = exponent
+        value = 1
+        save_temporary_value_as = acc
+        value = 1
+        divide = com_natpow
+    }
+}
+
+# args: scope:base, scope:exponent :: Natural, scope:acc :: 1
+# clobbers scope:base, scope:exponent, scope:bit
+
+com_natpow = {
+    if = {
+        limit = { scope:exponent > 0 }
+        value = scope:acc
+        multiply = scope:base
+        save_temporary_value_as = acc
+        value = scope:exponent
+        subtract = 1
+        save_temporary_value_as = exponent
+        value = com_natpowrec
+    }
+    value = scope:acc
+}
+
+com_natpowrec = { value = com_natpow }

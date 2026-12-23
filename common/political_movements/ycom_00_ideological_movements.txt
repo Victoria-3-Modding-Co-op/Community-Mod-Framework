@@ -2740,6 +2740,12 @@ REPLACE:movement_socialist = {
 			value = usfp_harlem_renaissance_socialism_attraction_mult
 			desc = "harlem_renaissance_movement_attraction"
 		}
+
+        #CRE: Socialists attracted by successful anarchy
+        multiply = {
+            value = cre_socialist_sol_attraction
+            desc = "sol_difference_with_neighboring_council_republic"
+        }
 		
 		# Grey_PLP - always put last
 		multiply = {
@@ -2783,6 +2789,13 @@ REPLACE:movement_socialist = {
 		possible = {
 			political_movement_support >= 0.05
 			scope:clout <= 0
+            trigger_if = {
+                limit = {
+                    cre_is_active = yes
+                }
+                #Revolutionary socialists will go for revolution even without an IG
+                had_revolutionary_socialism_victory = no
+            }
 		}
 		
 		weight = {
@@ -2952,6 +2965,15 @@ REPLACE:movement_socialist = {
                     desc = "AT_WAR_WITH_REVOLUTIONARY_COUNCIL_REPUBLIC"
                     value = 0.25
                 }
+            }
+        }
+        #CRE: Revolutionary Socialists agitated by fellow council republics
+        if = {
+            limit = {
+                has_core_ideology = ideology:ideology_revolutionary_socialist_movement
+            }
+            add = {
+                value = cre_socialist_activism
             }
         }
     }
@@ -3317,6 +3339,12 @@ REPLACE:movement_anarchist = {
 			value = usfp_harlem_renaissance_socialism_attraction_mult
 			desc = "harlem_renaissance_movement_attraction"
 		}
+
+        #CRE: Anarchist attracted by successful anarchy
+        multiply = {
+            value = cre_anarchist_sol_attraction
+            desc = "sol_difference_with_neighboring_anarchy"
+        }
 		
 		# Grey_PLP - always put last
 		multiply = {
@@ -3441,6 +3469,14 @@ REPLACE:movement_anarchist = {
             }
         }
         add = movement_radicalism_suppressed_after_civil_war
+        #CRE: Revolutionary Socialists agitated by fellow council republics
+        add = {
+            value = cre_socialist_activism
+        }
+        #CRE: Anarchists agitated by fellow anarchists
+        add = {
+            value = cre_anarchist_activism
+        }
 	}
 }
 
@@ -3812,6 +3848,12 @@ REPLACE:movement_communist = {
 			value = usfp_harlem_renaissance_socialism_attraction_mult
 			desc = "harlem_renaissance_movement_attraction"
 		}
+
+        #CRE: Socialists attracted by successful anarchy
+        multiply = {
+            value = cre_socialist_sol_attraction
+            desc = "sol_difference_with_neighboring_council_republic"
+        }
 		
 		# Grey_PLP - always put last
 		multiply = {
@@ -3944,6 +3986,11 @@ REPLACE:movement_communist = {
                 desc = "AT_WAR_WITH_REVOLUTIONARY_COUNCIL_REPUBLIC"
                 value = 0.25
             }
+        }
+
+        #CRE: Revolutionary Socialists agitated by fellow council republics
+        add = {
+            value = cre_socialist_activism
         }
 	}
 }

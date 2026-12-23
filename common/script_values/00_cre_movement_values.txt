@@ -1,0 +1,4 @@
+﻿cre_socialist_activism = { value = 0 }
+cre_anarchist_activism = { value = 0 }
+cre_socialist_sol_attraction = { value = 1 }
+cre_anarchist_sol_attraction = { value = 1 }

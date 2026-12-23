@@ -102,6 +102,11 @@ is_usfp_active = {
 	always = no
 }
 
+#Council Republics Expanded
+cre_is_active = {
+    always = no
+}
+
 # Historical Siam Flavor - Clothing
 hsfc_is_active = {
 	always = no

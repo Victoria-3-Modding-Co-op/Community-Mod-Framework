@@ -622,6 +622,7 @@ REPLACE:movement_pro_slavery = {
 	}
 	
 	character_support_trigger = {
+        character_is_anti_slavery = no #vanilla bugfix
 		trigger_if = {
 			limit = {
 				is_in_exile_pool = yes

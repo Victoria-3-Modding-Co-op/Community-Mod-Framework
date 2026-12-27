@@ -5,6 +5,17 @@ liberal_party = {
 	color = { 255 214 13 }
 	name = {
 		first_valid = {
+
+            #CRE
+            triggered_desc = {
+                desc = party_liberal
+                trigger = {
+                    cre_is_active = yes
+                    has_global_variable = socialist_world_republic
+                    has_variable = sozialistische_weltrepublik_var
+                }
+            }
+
 			triggered_desc = {
 				desc = party_civilista_party
 				trigger = {

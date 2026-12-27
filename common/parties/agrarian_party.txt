@@ -11,6 +11,16 @@ agrarian_party = {
 	name = {
 		first_valid = {
 
+            #CRE
+            triggered_desc = {
+                desc = party_agrarian
+                trigger = {
+                    cre_is_active = yes
+                    has_global_variable = socialist_world_republic
+                    has_variable = sozialistische_weltrepublik_var
+                }
+            }
+
 			# ANZFP
 			triggered_desc = {
 				desc = anz_party_country

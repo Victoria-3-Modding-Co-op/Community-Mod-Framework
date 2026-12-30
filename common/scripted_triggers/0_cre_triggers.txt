@@ -1,0 +1,7 @@
+﻿cre_had_first_international_socialist = {
+    always = no
+}
+
+cre_had_first_international_anarchist = {
+    always = no
+}

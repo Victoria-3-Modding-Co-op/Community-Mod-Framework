@@ -2350,6 +2350,15 @@ REPLACE:movement_socialist = {
 				value = 2
 			}
 		}
+        #CRE
+        if = {
+            limit = {
+                cre_had_first_international_socialist = yes
+            }
+            multiply = {
+                value = 1.10
+            }
+        }
 	}
 	on_created = {
 		add_movement_enthusiasm_modifier = yes
@@ -3020,6 +3029,15 @@ REPLACE:movement_anarchist = {
 				value = 5
 			}
 		}
+        #CRE
+        if = {
+            limit = {
+                cre_had_first_international_anarchist = yes
+            }
+            multiply = {
+                value = 1.10
+            }
+        }
 	}
 	on_created = {
 		add_movement_enthusiasm_modifier = yes

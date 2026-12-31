@@ -1,79 +1,107 @@
 ﻿REPLACE:has_liberal_ideology = {
-	OR = {
-		has_ideology = ideology:ideology_republican_leader
-		has_ideology = ideology:ideology_radical
-		has_ideology = ideology:ideology_reformer
-		has_ideology = ideology:ideology_abolitionist
-		has_ideology = ideology:ideology_market_liberal
-		has_ideology = ideology:ideology_usfp_abolitionist_radical #usfp
-		has_ideology = ideology:ideology_usfp_georgist_leader #usfp
-	}
+    custom_tooltip = {
+        text = has_liberal_ideology_tt
+        OR = {
+            has_ideology = ideology:ideology_republican_leader
+            has_ideology = ideology:ideology_radical
+            has_ideology = ideology:ideology_reformer
+            has_ideology = ideology:ideology_abolitionist
+            has_ideology = ideology:ideology_market_liberal
+            has_ideology = ideology:ideology_liberal_leader
+            has_ideology = ideology:ideology_usfp_abolitionist_radical #usfp
+            has_ideology = ideology:ideology_usfp_georgist_leader #usfp
+        }
+    }
 }
 
 REPLACE:has_progressive_ideology = {
-	OR = {
-		has_ideology = ideology:ideology_nihilist
-		has_ideology = ideology:ideology_radical
-		has_ideology = ideology:ideology_feminist
-		has_ideology = ideology:ideology_state_socialist
-		has_ideology = ideology:ideology_humanitarian
-		has_ideology = ideology:ideology_humanitarian_royalist
-		has_ideology = ideology:ideology_usfp_progressive #usfp
-		has_ideology = ideology:ideology_usfp_georgist_leader #usfp
-		has_ideology = ideology:ideology_usfp_social_gospel_leader #usfp
-	}
+    custom_tooltip = {
+        text = has_progressive_ideology_tt
+        OR = {
+            has_ideology = ideology:ideology_radical
+            has_ideology = ideology:ideology_feminist
+            has_ideology = ideology:ideology_state_socialist
+            has_ideology = ideology:ideology_humanitarian
+            has_ideology = ideology:ideology_humanitarian_royalist
+            has_ideology = ideology:ideology_usfp_progressive #usfp
+            has_ideology = ideology:ideology_usfp_georgist_leader #usfp
+            has_ideology = ideology:ideology_usfp_social_gospel_leader #usfp
+        }
+    }
 }
 
 REPLACE:has_socialist_ideology = {
-	OR = {
-		has_ideology = ideology:ideology_communist
-		has_ideology = ideology:ideology_vanguardist
-		has_ideology = ideology:ideology_anarchist
-	}
+    custom_tooltip = {
+        text = has_socialist_ideology_tt
+        OR = {
+            has_ideology = ideology:ideology_communist_leader
+            has_ideology = ideology:ideology_vanguardist
+            has_ideology = ideology:ideology_anarchist
+            has_ideology = ideology:ideology_nihilist
+            has_ideology = ideology:ideology_utopian
+        }
+    }
 }
 
 REPLACE:has_reactionary_ideology = {
-	OR = {
-		has_ideology = ideology:ideology_traditionalist
-		has_ideology = ideology:ideology_fascist
-		has_ideology = ideology:ideology_integralist
-		has_ideology = ideology:ideology_ethno_nationalist
-		has_ideology = ideology:ideology_theocrat
-		has_ideology = ideology:ideology_legitimist
-		has_ideology = ideology:ideology_luddite
-		has_ideology = ideology:ideology_corporatist_leader
-		has_ideology = ideology:ideology_usfp_social_darwinist_leader #usfp
-		has_ideology = ideology:ideology_usfp_strongman_populist #usfp
-	}
+    custom_tooltip = {
+        text = has_reactionary_ideology_tt
+        OR = {
+            has_ideology = ideology:ideology_traditionalist
+            has_ideology = ideology:ideology_fascist
+            has_ideology = ideology:ideology_integralist
+            has_ideology = ideology:ideology_ethno_nationalist
+            has_ideology = ideology:ideology_theocrat
+            has_ideology = ideology:ideology_legitimist
+            has_ideology = ideology:ideology_luddite
+            has_ideology = ideology:ideology_corporatist_leader
+            character_has_carlist_ideology = yes
+            character_has_miguelist_ideology = yes
+            has_ideology = ideology:ideology_usfp_social_darwinist_leader #usfp
+            has_ideology = ideology:ideology_usfp_strongman_populist #usfp
+        }
+    }
 }
 
 REPLACE:has_conservative_ideology = {
-	OR = {
-		has_ideology = ideology:ideology_traditionalist
-		has_ideology = ideology:ideology_slaver
-		has_ideology = ideology:ideology_royalist
-		has_ideology = ideology:ideology_orleanist
-		has_ideology = ideology:ideology_bonapartist
-		has_ideology = ideology:ideology_theocrat
-		has_ideology = ideology:ideology_corporatist_leader
-	}
+    custom_tooltip = {
+        text = has_conservative_ideology_tt
+        OR = {
+            has_ideology = ideology:ideology_traditionalist
+            has_ideology = ideology:ideology_traditionalist_minoritarian
+            has_ideology = ideology:ideology_slaver
+            has_ideology = ideology:ideology_royalist
+            has_ideology = ideology:ideology_orleanist
+            has_ideology = ideology:ideology_bonapartist
+            has_ideology = ideology:ideology_theocrat
+            has_ideology = ideology:ideology_corporatist_leader
+            has_ideology = ideology:ideology_authoritarian
+            has_ideology = ideology:ideology_jingoist_leader
+        }
+    }
 }
 
 REPLACE:has_monarchist_ideology = {
-	OR = {
-		has_ideology = ideology:ideology_royalist
-		has_ideology = ideology:ideology_orleanist
-		has_ideology = ideology:ideology_bonapartist
-		has_ideology = ideology:ideology_legitimist	
-	}
+    OR = {
+        has_ideology = ideology:ideology_royalist
+        has_ideology = ideology:ideology_orleanist
+        has_ideology = ideology:ideology_bonapartist
+        has_ideology = ideology:ideology_legitimist
+        character_has_carlist_ideology = yes
+        character_has_miguelist_ideology = yes
+    }
 }
 
 REPLACE:has_paternalist_ideology = {
-	OR = {
-		has_ideology = ideology:ideology_paternalistic
-		has_ideology = ideology:ideology_scholar_paternalistic
-		has_ideology = ideology:ideology_junker_paternalistic
-		has_ideology = ideology:ideology_papal_paternalistic
-		has_ideology = ideology:ideology_anz_elitist #anzfp
-	}
+    OR = {
+        has_ideology = ideology:ideology_paternalistic
+        has_ideology = ideology:ideology_magnatial
+        has_ideology = ideology:ideology_moderantist
+        ig_has_carlist_ideology = yes
+        has_ideology = ideology:ideology_scholar_paternalistic
+        has_ideology = ideology:ideology_junker_paternalistic
+        has_ideology = ideology:ideology_papal_paternalistic
+        has_ideology = ideology:ideology_japan_paternalistic
+        has_ideology = ideology:ideology_anz_elitist #anzfp
+    }
 }

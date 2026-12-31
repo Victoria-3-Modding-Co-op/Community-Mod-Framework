@@ -27,7 +27,7 @@ communist_party = {
 						leader = {
 							or = {
 								has_ideology = ideology:ideology_vanguardist
-								has_ideology = ideology:ideology_communist
+								has_ideology = ideology:ideology_communist_leader
 							}
 						}
 					}

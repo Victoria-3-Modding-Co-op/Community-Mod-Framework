@@ -30,18 +30,7 @@ REPLACE:has_progressive_ideology = {
     }
 }
 
-REPLACE:has_socialist_ideology = {
-    custom_tooltip = {
-        text = has_socialist_ideology_tt
-        OR = {
-            has_ideology = ideology:ideology_communist_leader
-            has_ideology = ideology:ideology_vanguardist
-            has_ideology = ideology:ideology_anarchist
-            has_ideology = ideology:ideology_nihilist
-            has_ideology = ideology:ideology_utopian
-        }
-    }
-}
+#don't currently need to replace has_socialist_ideology
 
 REPLACE:has_reactionary_ideology = {
     custom_tooltip = {
@@ -63,34 +52,9 @@ REPLACE:has_reactionary_ideology = {
     }
 }
 
-REPLACE:has_conservative_ideology = {
-    custom_tooltip = {
-        text = has_conservative_ideology_tt
-        OR = {
-            has_ideology = ideology:ideology_traditionalist
-            has_ideology = ideology:ideology_traditionalist_minoritarian
-            has_ideology = ideology:ideology_slaver
-            has_ideology = ideology:ideology_royalist
-            has_ideology = ideology:ideology_orleanist
-            has_ideology = ideology:ideology_bonapartist
-            has_ideology = ideology:ideology_theocrat
-            has_ideology = ideology:ideology_corporatist_leader
-            has_ideology = ideology:ideology_authoritarian
-            has_ideology = ideology:ideology_jingoist_leader
-        }
-    }
-}
+#don't currently need to replace has_conservative_ideology
 
-REPLACE:has_monarchist_ideology = {
-    OR = {
-        has_ideology = ideology:ideology_royalist
-        has_ideology = ideology:ideology_orleanist
-        has_ideology = ideology:ideology_bonapartist
-        has_ideology = ideology:ideology_legitimist
-        character_has_carlist_ideology = yes
-        character_has_miguelist_ideology = yes
-    }
-}
+#don't currently need to replace has_monarchist_ideology
 
 REPLACE:has_paternalist_ideology = {
     OR = {

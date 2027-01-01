@@ -17,6 +17,12 @@ REPLACE:movement_cultural_majority = {
             country_has_german_national_movement = yes
             country_has_italian_national_movement = yes
             country_has_yugoslav_national_movement = yes
+            trigger_if = {
+                limit = {
+                    cre_is_active = yes
+                }
+                has_variable = sozialistische_weltrepublik_var
+            }
         }
     }
 
@@ -30,6 +36,12 @@ REPLACE:movement_cultural_majority = {
             country_has_german_national_movement = yes
             country_has_italian_national_movement = yes
             country_has_yugoslav_national_movement = yes
+            trigger_if = {
+                limit = {
+                    cre_is_active = yes
+                }
+                has_variable = sozialistische_weltrepublik_var
+            }
         }
     }
 	
